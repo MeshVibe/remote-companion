@@ -3,3 +3,5 @@ dist/
 .env
 .expo/
 *.tsbuildinfo
+.idea/
+.DS_Store

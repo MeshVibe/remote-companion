@@ -17,28 +17,55 @@ RemoteCompanion/
 
 The app auto-detects which mode is available and falls back gracefully.
 
+## Prerequisites
+
+- **Node 20 LTS** (required — Node 22+ breaks packages due to strict ESM exports enforcement)
+- [nvm](https://github.com/nvm-sh/nvm) for managing Node versions
+
+```bash
+nvm use   # reads .nvmrc → Node 20
+```
+
 ## Quick Start
 
 ### 1. Start the server
 
 ```bash
+nvm use
 cd server
 npm install
 npm run build
-node dist/server.js
+npm start &        # runs on 0.0.0.0:3001 in background
 ```
 
-The server listens on `http://0.0.0.0:3001`.
-
-### 2. Start the app
+### 2. Start the companion app
 
 ```bash
+nvm use
 cd companion
 npm install
-npx expo start
+npx expo start     # Metro bundler on port 8081
 ```
 
 Scan the QR code with Expo Go on your phone, or press `w` for web.
+
+### Stopping services
+
+```bash
+# Stop the server
+lsof -ti:3001 | xargs kill
+
+# Stop Expo (Ctrl+C in its terminal, or)
+lsof -ti:8081 | xargs kill
+```
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `ERR_PACKAGE_PATH_NOT_EXPORTED` | You're on Node 22+. Run `nvm use` to switch to Node 20. |
+| `EADDRINUSE: address already in use` | A previous instance is still running. Kill it with the stop commands above. |
+| Can't connect over Tailscale | Use the Tailscale IP (`tailscale ip -4`), not the LAN IP. |
 
 ### 3. Configure
 

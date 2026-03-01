@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { broadcast, getClientCount } from '../ws/handler.js';
+import { logEvent } from '../logging/logger.js';
 
 export const pushRouter = Router();
 
@@ -25,6 +26,7 @@ pushRouter.post('/', (req, res) => {
   };
 
   broadcast(payload);
+  logEvent('push_sent', { message, title, type: type ?? 'push', clients: getClientCount() });
 
   res.json({ ok: true, clients: getClientCount() });
 });

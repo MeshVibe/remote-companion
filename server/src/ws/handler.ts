@@ -1,6 +1,7 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import type { Server } from 'node:http';
 import type { IncomingMessage } from 'node:http';
+import { logEvent, logError } from '../logging/logger.js';
 
 const HEARTBEAT_INTERVAL = 30_000;
 
@@ -13,6 +14,7 @@ export function attachWebSocket(server: Server): void {
 
   wss.on('error', (err) => {
     console.error('WebSocketServer error:', err.message);
+    logError(err, { source: 'websocket_server' });
   });
 
   server.on('upgrade', (req: IncomingMessage, socket, head) => {
@@ -46,6 +48,7 @@ export function attachWebSocket(server: Server): void {
   wss.on('connection', (ws: WebSocket) => {
     clients.add(ws);
     (ws as any).isAlive = true;
+    logEvent('ws_connect', { clients: clients.size });
 
     ws.on('pong', () => {
       (ws as any).isAlive = true;
@@ -53,10 +56,12 @@ export function attachWebSocket(server: Server): void {
 
     ws.on('close', () => {
       clients.delete(ws);
+      logEvent('ws_disconnect', { clients: clients.size });
     });
 
     ws.on('error', (err) => {
       console.error('WebSocket client error:', err.message);
+      logError(err, { source: 'websocket_client' });
       clients.delete(ws);
     });
   });

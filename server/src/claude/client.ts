@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { logEvent } from '../logging/logger.js';
 
 const CLAUDE_COMMAND = process.env['CLAUDE_COMMAND'] ?? 'claude';
 const MAX_TURNS = parseInt(process.env['CLAUDE_MAX_TURNS'] ?? '100', 10);
@@ -30,12 +31,13 @@ export function streamChatResponse(
     const args = [
       '-p', prompt,
       '--max-turns', String(MAX_TURNS),
-      '--verbose',
     ];
+
+    logEvent('claude_spawn', { promptLength: prompt.length, messageCount: messages.length });
 
     const child = spawn(CLAUDE_COMMAND, args, {
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env },
+      env: { ...process.env, CLAUDECODE: undefined },
     });
 
     const abort = () => {
@@ -49,7 +51,9 @@ export function streamChatResponse(
     });
 
     child.stderr.on('data', (chunk: Buffer) => {
-      stderr += chunk.toString();
+      const text = chunk.toString();
+      stderr += text;
+      logEvent('claude_stderr', { text: text.trim() });
     });
 
     child.on('close', (code) => {
