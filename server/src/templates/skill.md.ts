@@ -98,7 +98,7 @@ voice-vibe converse --system-prompt "You are..." # Custom prompt (for --auto mod
 
 ## Data directory
 
-Logs are written to \`~/mesh-vibe/data/remote-companion/\`:
+Logs are written to \`~/mesh-vibe/remote-companion/\`:
 - \`messages.jsonl\` — all chat messages
 - \`errors.jsonl\` — all errors
 - \`server.log\` — server events

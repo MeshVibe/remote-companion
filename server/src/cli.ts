@@ -119,7 +119,7 @@ program
   .option('-e, --errors', 'Show errors only')
   .option('-n, --lines <n>', 'Number of lines to show', '20')
   .action((opts) => {
-    const dataDir = join(homedir(), 'mesh-vibe', 'data', 'remote-companion');
+    const dataDir = join(homedir(), 'mesh-vibe', 'remote-companion');
     const file = opts.errors ? 'errors.jsonl' : 'server.log';
     const filePath = join(dataDir, file);
     const count = parseInt(opts.lines, 10);

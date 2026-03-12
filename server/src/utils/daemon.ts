@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, unlinkSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 
-const DATA_DIR = join(homedir(), 'mesh-vibe', 'data', 'remote-companion');
+const DATA_DIR = join(homedir(), 'mesh-vibe', 'remote-companion');
 const PID_FILE = join(DATA_DIR, 'daemon.json');
 
 export interface DaemonState {

@@ -2,7 +2,7 @@ import { mkdirSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 
-const LOG_DIR = join(homedir(), 'mesh-vibe', 'data', 'remote-companion');
+const LOG_DIR = join(homedir(), 'mesh-vibe', 'remote-companion');
 
 mkdirSync(LOG_DIR, { recursive: true });
 

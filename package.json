@@ -1,0 +1,10 @@
+{
+  "name": "meshvibe-remote-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile companion app + Claude relay server for the MeshVibe ecosystem",
+  "workspaces": [
+    "companion",
+    "server"
+  ]
+}
