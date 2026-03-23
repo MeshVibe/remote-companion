@@ -1,14 +1,14 @@
 {
   "name": "meshvibe-companion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Home server for Remote Companion — Claude API relay with skill routing",
   "type": "module",
   "bin": {
     "voice-vibe": "dist/cli.js"
   },
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc --watch -p tsconfig.build.json",
     "start": "node dist/server.js",
     "test": "vitest run",
     "lint": "tsc --noEmit"
